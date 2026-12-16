@@ -13,14 +13,15 @@
 
 | Test | Objective | ISO/IEC 27002:2022 | Audit finding | Design test (manual) | Effectiveness test (script check) | Result before | Result after |
 |---|---|---|---|---|---|---|---|
-| T1 | Every account belongs to a named person | 5.16 | F-01 | Policy 4.1 bans shared accounts and needs an owner for technical ones | AC-01: account without an HR record or owner | Fail (1) | Pass |
-| T2 | Leavers lose access on the exit date | 6.5 | F-02 | Policy 4.3: removal the same day, evidence recorded | AC-02: HR status terminated but account enabled | Fail (1) | Pass |
+| T1 | Every account belongs to a person or an accountable owner | 5.16 | F-01 | Policy 4.1 bans shared accounts and needs an owner for technical ones | AC-01: no HR record, no active owner, or external account without an end date | Fail (3) | Pass |
+| T2 | Leavers lose access on the exit date | 6.5 | F-02 | Policy 4.3: removal the same day, evidence recorded | AC-02: HR status terminated but account enabled | Fail (2) | Pass |
 | T3 | Movers keep only the roles of the new department | 5.18 | F-01 | Policy 4.3: 5 working days to remove rights the new role does not need | AC-03: role not allowed for the HR department | Fail (2) | Pass |
 | T4 | No person holds conflicting roles | 5.3 | F-01 | Segregation of duties matrix in `access-policy.json`, owned by the CISO | AC-04: pairs from the matrix on one account | Fail (6) | Pass |
 | T5 | MFA protects patient data and privileged access | 8.5 | F-03 | Policy 4.2: MFA for all staff and contractors | AC-05: no OTP credential on accounts in scope | Fail (2) | Pass |
 | T6 | Admin rights are rare and separate | 8.2 | F-01 | Policy 4.4: separate admin account, smallest group | AC-06: privileged role on a personal account, or too many | Fail (4) | Pass |
 | T7 | Unused accounts are removed | 5.18 | F-01 | Policy 4.5: review includes accounts unused for 90 days | AC-07: enabled account with no login for 90 days | Fail (1) | Pass |
 | T8 | The identity provider enforces the standard | 8.5 | F-03 | Standard: length, lockout, session timeout | AC-08: realm settings against `access-policy.json` | Fail (3) | Pass |
+| T9 | A person who has left cannot log in unnoticed | 8.16 | F-02 | Alert on logins of terminated people; incident record for any case | AC-09: last login later than the exit date, with no incident reference | Fail (1) | Pass |
 
 "Result after" comes from `realm/vitaclin-realm-remediated.json`, a state **built by the author to show a retest**. It is not the result of fixing a real system.
 

@@ -3,16 +3,16 @@
   "as_of": "2026-12-15",
   "data": "fictitious lab data",
   "summary": {
-    "accounts": 18,
-    "enabled": 16,
+    "accounts": 22,
+    "enabled": 19,
     "checks_failed": 0,
-    "checks_total": 8,
+    "checks_total": 9,
     "exceptions": 0
   },
   "checks": [
     {
       "id": "AC-01",
-      "title": "Every account has a named person or a documented owner",
+      "title": "Every account has a person or an accountable owner",
       "iso_27002": "5.16",
       "audit_finding": "F-01",
       "result": "PASS",
@@ -78,6 +78,15 @@
       "title": "Realm settings meet the authentication standard",
       "iso_27002": "8.5",
       "audit_finding": "F-03",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-09",
+      "title": "No login after the exit date without an incident record",
+      "iso_27002": "8.16",
+      "audit_finding": "F-02",
       "result": "PASS",
       "count": 0,
       "details": []

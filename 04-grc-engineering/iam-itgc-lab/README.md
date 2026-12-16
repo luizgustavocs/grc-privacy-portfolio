@@ -4,23 +4,24 @@ A small lab that turns the access findings of the audit cycle into something tha
 
 | File | What it is |
 |---|---|
-| [`build_realm.py`](build_realm.py) | Generates the lab data: 16 fictitious accounts in a Keycloak realm file, an HR feed, and a remediated copy of both |
+| [`build_realm.py`](build_realm.py) | Generates the lab data: 20 fictitious accounts (people, admin, shared, service and external) in a Keycloak realm file, an HR feed, and a remediated copy of both |
 | `realm/` | `vitaclin-realm.json` (before) and `vitaclin-realm-remediated.json` (after), ready for Keycloak import |
 | `hr/` | HR feeds (the source of truth for who works where and who left) |
 | [`access-policy.json`](access-policy.json) | Rules the checks enforce: allowed departments per role, segregation of duties pairs, privileged roles, thresholds |
-| [`iam_review.py`](iam_review.py) | Reads a realm file or a running Keycloak, joins the HR feed, runs 8 checks, writes JSON, a Markdown report and an access review sheet (CSV) |
+| [`iam_review.py`](iam_review.py) | Reads a realm file or a running Keycloak, joins the HR feed, runs 9 checks, writes JSON, a Markdown report, an access review sheet, an exception list (CSV) and a remediation report |
+| [`control-narrative.md`](control-narrative.md) | Control owner, frequency, acceptance criteria, what happens when it fails, residual risk |
 | [`itgc-test-plan.md`](itgc-test-plan.md) | The test plan: objective, control, finding, design test, effectiveness test and result for each check, plus the review procedure |
 | `output/` | Results as of 2026-12-15: `before` and `after` from the realm files, `live-before` and `live-after` from a running Keycloak |
 | [`docker-compose.yml`](docker-compose.yml) | Local Keycloak (pinned 26.0.7, development mode, bound to 127.0.0.1) that imports the realm |
 
 ## Results
 
-| Run | Before | After |
+| Run (Keycloak 26.0.7 or the realm file) | Before | After |
 |---|---|---|
-| Offline, on the realm files | 8 of 8 checks fail (20 exceptions) | 0 of 8 |
-| Live, against Keycloak 26.0.7 in Docker | 8 of 8 (20 exceptions, identical to offline) | 0 of 8 |
+| Offline, on the realm files | 9 of 9 checks fail (24 exceptions) | 0 of 9 |
+| Live, against Keycloak in Docker | 9 of 9 (24 exceptions, identical to offline) | 0 of 9 |
 
-Before: a leaver still enabled 45 days after exit, a mover who kept engineering and database rights, a shared support account, 6 accounts with conflicting roles, a contractor with production access and no MFA, a dormant account, 4 privileged personal accounts, and a weak realm policy (8 character passwords, no lockout, 2 hour sessions). Each maps to a finding (F-01, F-02, F-03) and an ISO/IEC 27002 control in the test plan.
+Before: two leavers still enabled (one of them logged in four days after leaving), a mover who kept engineering and database rights, a shared account, a service account and a consultant account with no owner, 6 accounts with conflicting roles, a contractor with production access and no MFA, a dormant account, 4 privileged accounts, and a weak realm policy. Each check maps to an audit finding and an ISO/IEC 27002 control in the test plan. The exception list gives an action, a due date and the process failure behind each case.
 
 ## Run it
 

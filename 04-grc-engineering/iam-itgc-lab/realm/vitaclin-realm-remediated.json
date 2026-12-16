@@ -529,6 +529,117 @@
       ]
     },
     {
+      "username": "otavio.reis",
+      "enabled": false,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Support"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-11-14"
+        ],
+        "incidentRef": [
+          "INC-2026-004"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [
+        "/Support"
+      ],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "svc-backup",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "service"
+        ],
+        "lastLogin": [
+          "2026-12-15"
+        ],
+        "owner": [
+          "marcos.teixeira"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [],
+      "requiredActions": []
+    },
+    {
+      "username": "svc-reports",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Support"
+        ],
+        "accountType": [
+          "service"
+        ],
+        "lastLogin": [
+          "2026-12-14"
+        ],
+        "owner": [
+          "carla.dias"
+        ]
+      },
+      "realmRoles": [
+        "patient-data-export"
+      ],
+      "groups": [],
+      "requiredActions": []
+    },
+    {
+      "username": "ext-vitor",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Contractors"
+        ],
+        "accountType": [
+          "external"
+        ],
+        "lastLogin": [
+          "2026-12-10"
+        ],
+        "owner": [
+          "igor.alves"
+        ],
+        "contractEnd": [
+          "2027-03-31"
+        ]
+      },
+      "realmRoles": [
+        "developer"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
       "username": "adm-gabi",
       "enabled": true,
       "emailVerified": true,

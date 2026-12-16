@@ -3,22 +3,24 @@
   "as_of": "2026-12-15",
   "data": "fictitious lab data",
   "summary": {
-    "accounts": 16,
-    "enabled": 16,
-    "checks_failed": 8,
-    "checks_total": 8,
-    "exceptions": 20
+    "accounts": 20,
+    "enabled": 20,
+    "checks_failed": 9,
+    "checks_total": 9,
+    "exceptions": 24
   },
   "checks": [
     {
       "id": "AC-01",
-      "title": "Every account has a named person or a documented owner",
+      "title": "Every account has a person or an accountable owner",
       "iso_27002": "5.16",
       "audit_finding": "F-01",
       "result": "FAIL",
-      "count": 1,
+      "count": 3,
       "details": [
-        "support-shared: shared account; cannot name who uses it"
+        "support-shared: shared account; cannot name who uses it",
+        "svc-reports: service account without an active owner",
+        "ext-vitor: external account without an active owner"
       ]
     },
     {
@@ -27,9 +29,10 @@
       "iso_27002": "6.5",
       "audit_finding": "F-02",
       "result": "FAIL",
-      "count": 1,
+      "count": 2,
       "details": [
-        "bruno.lima: left on 2026-10-31, still enabled 45 days later"
+        "bruno.lima: left on 2026-10-31, still enabled 45 days later",
+        "otavio.reis: left on 2026-11-10, still enabled 35 days later"
       ]
     },
     {
@@ -108,6 +111,17 @@
         "password policy 'length(8)': minimum length 8 (need 12)",
         "brute force protection is off",
         "idle session timeout 7200 s (limit 1800)"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "title": "No login after the exit date without an incident record",
+      "iso_27002": "8.16",
+      "audit_finding": "F-02",
+      "result": "FAIL",
+      "count": 1,
+      "details": [
+        "otavio.reis: logged in on 2026-11-14, after leaving on 2026-11-10"
       ]
     }
   ]

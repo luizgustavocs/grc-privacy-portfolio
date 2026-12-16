@@ -21,14 +21,14 @@ import os
 import sys
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).parent
 IGNORED_ROLES = {"offline_access", "uma_authorization"}
 
 CHECKS = [  # id, title, ISO/IEC 27002:2022 control, related audit finding
-    ("AC-01", "Every account has a named person or a documented owner", "5.16", "F-01"),
+    ("AC-01", "Every account has a person or an accountable owner", "5.16", "F-01"),
     ("AC-02", "Leavers are disabled on the exit date", "6.5", "F-02"),
     ("AC-03", "Roles match the person's current department (movers)", "5.18", "F-01"),
     ("AC-04", "No conflicting roles on one account (segregation of duties)", "5.3", "F-01"),
@@ -36,7 +36,30 @@ CHECKS = [  # id, title, ISO/IEC 27002:2022 control, related audit finding
     ("AC-06", "Privileged roles only on separate admin accounts, and few of them", "8.2", "F-01"),
     ("AC-07", "No enabled account is dormant", "5.18", "F-01"),
     ("AC-08", "Realm settings meet the authentication standard", "8.5", "F-03"),
+    ("AC-09", "No login after the exit date without an incident record", "8.16", "F-02"),
 ]
+
+# What to do about an exception, why it usually happens, severity, and days to fix.
+ACTIONS = {
+    "AC-01": ("Name an accountable owner (and an end date for external accounts) or disable the account",
+              "Accounts created outside the HR joiner process", "High", 5),
+    "AC-02": ("Disable the account now and record the time",
+              "The HR exit record does not trigger deprovisioning; removal depends on a manual message", "High", 1),
+    "AC-03": ("Remove the roles of the previous job",
+              "A role change adds new access but has no step that removes the old one", "High", 5),
+    "AC-04": ("Remove one of the two roles, or record a time limited exception with a second reviewer",
+              "No segregation of duties matrix checked at the time access is granted", "High", 10),
+    "AC-05": ("Enrol a second factor or disable the account",
+              "MFA is optional or enrolment is never checked", "High", 1),
+    "AC-06": ("Move admin rights to a separate admin account and reduce the number",
+              "Admin roles granted to the daily account for convenience", "Medium", 30),
+    "AC-07": ("Disable the account and confirm with the manager",
+              "No periodic review of unused accounts", "Medium", 10),
+    "AC-08": ("Change the realm setting and record the change ticket",
+              "Default settings never compared with a written standard", "Medium", 30),
+    "AC-09": ("Treat as a possible incident: disable, keep the logs, review what was accessed",
+              "Late removal plus no alert on logins by people who have left", "Critical", 0),
+}
 
 
 # ---------- loading ----------
@@ -102,6 +125,7 @@ def norm(x, direct, via_groups, effective):
     return {"username": x["username"], "enabled": x.get("enabled", True),
             "department": one("department"), "kind": one("accountType", "personal"),
             "owner": one("owner"), "last_login": one("lastLogin"),
+            "contract_end": one("contractEnd"), "incident_ref": one("incidentRef"),
             "direct_roles": sorted(direct), "group_roles": sorted(via_groups),
             "roles": sorted(effective), "groups": x.get("groups", []),
             "mfa": any(c.get("type") == "otp" for c in x.get("credentials", []))}
@@ -120,11 +144,22 @@ def run_checks(realm, users, hr, pol, today):
     mfa_scope = patient | priv
     for u in users:
         n, roles = u["username"], set(u["roles"])
-        key = u["owner"] or n
-        person = hr.get(key)
-        if not person and u["kind"] != "service":
-            what = "shared account" if u["kind"] == "shared" else "no HR record"
-            res["AC-01"].append(f"{n}: {what}; cannot name who uses it")
+        kind = u["kind"]
+        # personal and admin accounts map to an HR person; service and external ones to an owner
+        person = hr.get(u["owner"] or n) if kind in ("personal", "admin") else None
+        if u["enabled"]:
+            if kind in ("service", "external"):
+                sponsor = hr.get(u["owner"])
+                if not sponsor or sponsor["status"] == "terminated":
+                    res["AC-01"].append(f"{n}: {kind} account without an active owner")
+                elif kind == "external" and (not u["contract_end"] or date.fromisoformat(u["contract_end"]) < today):
+                    res["AC-01"].append(f"{n}: external account without a valid contract end date")
+            elif not person:
+                what = "shared account" if kind == "shared" else "no HR record"
+                res["AC-01"].append(f"{n}: {what}; cannot name who uses it")
+        own = hr.get(n)
+        if own and own["status"] == "terminated" and u["last_login"] > own["exit_date"] and not u["incident_ref"]:
+            res["AC-09"].append(f"{n}: logged in on {u['last_login']}, after leaving on {own['exit_date']}")
         if person and person["status"] == "terminated" and u["enabled"]:
             late = (today - date.fromisoformat(person["exit_date"])).days
             if late > pol["leaver_max_days_enabled"]:
@@ -140,7 +175,8 @@ def run_checks(realm, users, hr, pol, today):
             for a, b, why in pol["sod_conflicts"]:
                 if a in roles and b in roles:
                     res["AC-04"].append(f"{n}: {a} + {b} ({why})")
-            if u["enabled"] and roles & mfa_scope and not u["mfa"]:
+            # service accounts cannot use OTP: they need secret rotation instead (see the narrative)
+            if kind != "service" and roles & mfa_scope and not u["mfa"]:
                 res["AC-05"].append(f"{n}: no OTP, holds " + ", ".join(sorted(roles & mfa_scope)))
             if roles & priv and u["kind"] != "admin":
                 res["AC-06"].append(f"{n}: holds " + ", ".join(sorted(roles & priv))
@@ -168,6 +204,39 @@ def run_checks(realm, users, hr, pol, today):
 
 
 # ---------- output ----------
+def write_exceptions(out_dir, today, res):
+    """One row per exception, with the action, the likely process failure and a due date."""
+    rows = []
+    for cid, items in res.items():
+        action, cause, severity, days = ACTIONS[cid]
+        for it in items:
+            account = it.split(":")[0] if ":" in it else "(realm or population)"
+            rows.append({"check": cid, "severity": severity, "account": account, "finding": it,
+                         "action": action, "likely_process_failure": cause,
+                         "due": (today + timedelta(days=days)).isoformat(), "status": "Open"})
+    order = {"Critical": 0, "High": 1, "Medium": 2}
+    rows.sort(key=lambda r: (order[r["severity"]], r["check"], r["account"]))
+    fields = ["check", "severity", "account", "finding", "action", "likely_process_failure", "due", "status"]
+    with open(out_dir / "exceptions.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    L = ["# Remediation report (lab, fictitious data)", "",
+         f"As of {today.isoformat()}. {len(rows)} exceptions, ordered by severity. "
+         "Full list in `exceptions.csv`.", ""]
+    if not rows:
+        L += ["No open exceptions in this run. Keep the sheet and this report as evidence of the review.", ""]
+    for sev in order:
+        group = [r for r in rows if r["severity"] == sev]
+        if group:
+            L += [f"## {sev}", "", "| Exception | Action | Due | Process failure to fix |", "|---|---|---|---|"]
+            L += [f"| {r['check']} {r['finding']} | {r['action']} | {r['due']} | {r['likely_process_failure']} |"
+                  for r in group]
+            L.append("")
+    (out_dir / "remediation-report.md").write_text("\n".join(L), encoding="utf-8")
+
+
+
 def write_outputs(out_dir, source, today, realm, users, hr, res):
     out_dir.mkdir(exist_ok=True)
     flags = {u["username"]: [] for u in users}
@@ -240,6 +309,8 @@ def main():
         source = f"live Keycloak {a.url}"
     hr = load_hr(a.hr)
     res = run_checks(realm, users, hr, pol, today)
+    Path(a.out).mkdir(exist_ok=True)
+    write_exceptions(Path(a.out), today, res)
     summary, checks = write_outputs(Path(a.out), source, today, realm, users, hr, res)
     for c in checks:
         print(f"{c['id']} {c['result']:4} {c['count']:2}  {c['title']}")
