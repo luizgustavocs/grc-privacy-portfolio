@@ -1,0 +1,114 @@
+{
+  "source": "live Keycloak http://127.0.0.1:8080",
+  "as_of": "2026-12-15",
+  "data": "fictitious lab data",
+  "summary": {
+    "accounts": 16,
+    "enabled": 16,
+    "checks_failed": 8,
+    "checks_total": 8,
+    "exceptions": 20
+  },
+  "checks": [
+    {
+      "id": "AC-01",
+      "title": "Every account has a named person or a documented owner",
+      "iso_27002": "5.16",
+      "audit_finding": "F-01",
+      "result": "FAIL",
+      "count": 1,
+      "details": [
+        "support-shared: shared account; cannot name who uses it"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "title": "Leavers are disabled on the exit date",
+      "iso_27002": "6.5",
+      "audit_finding": "F-02",
+      "result": "FAIL",
+      "count": 1,
+      "details": [
+        "bruno.lima: left on 2026-10-31, still enabled 45 days later"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "title": "Roles match the person's current department (movers)",
+      "iso_27002": "5.18",
+      "audit_finding": "F-01",
+      "result": "FAIL",
+      "count": 2,
+      "details": [
+        "ana.souza: HR department Support but holds developer, prod-db-admin",
+        "diego.ramos: HR department Contractors but holds prod-db-admin"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "title": "No conflicting roles on one account (segregation of duties)",
+      "iso_27002": "5.3",
+      "audit_finding": "F-01",
+      "result": "FAIL",
+      "count": 6,
+      "details": [
+        "ana.souza: developer + prod-db-admin (No standing developer write access to production (policy 4.4.3))",
+        "carla.dias: support-agent + patient-data-export (Support reads records but does not export them)",
+        "diego.ramos: developer + prod-db-admin (No standing developer write access to production (policy 4.4.3))",
+        "eva.martins: developer + release-approver (Nobody approves a release they built)",
+        "felipe.nunes: finance-requester + finance-approver (Nobody approves a payment they requested)",
+        "gabi.costa: iam-admin + access-reviewer (Nobody reviews the access they granted)"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "title": "MFA for patient data and privileged access",
+      "iso_27002": "8.5",
+      "audit_finding": "F-03",
+      "result": "FAIL",
+      "count": 2,
+      "details": [
+        "diego.ramos: no OTP, holds prod-db-admin",
+        "support-shared: no OTP, holds patient-data-reader"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "title": "Privileged roles only on separate admin accounts, and few of them",
+      "iso_27002": "8.2",
+      "audit_finding": "F-01",
+      "result": "FAIL",
+      "count": 4,
+      "details": [
+        "ana.souza: holds prod-db-admin on a personal account",
+        "diego.ramos: holds prod-db-admin on a personal account",
+        "gabi.costa: holds iam-admin on a personal account",
+        "4 enabled accounts hold privileged roles (limit 3)"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "title": "No enabled account is dormant",
+      "iso_27002": "5.18",
+      "audit_finding": "F-01",
+      "result": "FAIL",
+      "count": 1,
+      "details": [
+        "nina.farias: no login for 167 days"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "title": "Realm settings meet the authentication standard",
+      "iso_27002": "8.5",
+      "audit_finding": "F-03",
+      "result": "FAIL",
+      "count": 3,
+      "details": [
+        "password policy 'length(8)': minimum length 8 (need 12)",
+        "brute force protection is off",
+        "idle session timeout 7200 s (limit 1800)"
+      ]
+    }
+  ]
+}

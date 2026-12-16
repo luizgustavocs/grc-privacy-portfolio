@@ -10,4 +10,5 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
-      - ./realm/vitaclin-realm.json:/opt/keycloak/data/import/vitaclin-realm.json:ro
+      # KC_REALM_FILE picks the realm: vitaclin-realm.json (before) or vitaclin-realm-remediated.json (after)
+      - ./realm/${KC_REALM_FILE:-vitaclin-realm.json}:/opt/keycloak/data/import/vitaclin-realm.json:ro

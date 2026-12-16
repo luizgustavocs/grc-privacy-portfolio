@@ -10,14 +10,15 @@ A small lab that turns the access findings of the audit cycle into something tha
 | [`access-policy.json`](access-policy.json) | Rules the checks enforce: allowed departments per role, segregation of duties pairs, privileged roles, thresholds |
 | [`iam_review.py`](iam_review.py) | Reads a realm file or a running Keycloak, joins the HR feed, runs 8 checks, writes JSON, a Markdown report and an access review sheet (CSV) |
 | [`itgc-test-plan.md`](itgc-test-plan.md) | The test plan: objective, control, finding, design test, effectiveness test and result for each check, plus the review procedure |
-| `output/before/`, `output/after/` | Results of the two runs, as of 2026-12-15 |
+| `output/` | Results as of 2026-12-15: `before` and `after` from the realm files, `live-before` and `live-after` from a running Keycloak |
 | [`docker-compose.yml`](docker-compose.yml) | Local Keycloak (pinned 26.0.7, development mode, bound to 127.0.0.1) that imports the realm |
 
-## Results (offline run on the realm files)
+## Results
 
-| | Before | After |
+| Run | Before | After |
 |---|---|---|
-| Checks failed | 8 of 8 (20 exceptions) | 0 of 8 |
+| Offline, on the realm files | 8 of 8 checks fail (20 exceptions) | 0 of 8 |
+| Live, against Keycloak 26.0.7 in Docker | 8 of 8 (20 exceptions, identical to offline) | 0 of 8 |
 
 Before: a leaver still enabled 45 days after exit, a mover who kept engineering and database rights, a shared support account, 6 accounts with conflicting roles, a contractor with production access and no MFA, a dormant account, 4 privileged personal accounts, and a weak realm policy (8 character passwords, no lockout, 2 hour sessions). Each maps to a finding (F-01, F-02, F-03) and an ISO/IEC 27002 control in the test plan.
 
@@ -30,7 +31,7 @@ python iam_review.py --realm-file realm/vitaclin-realm.json --hr hr/hr-feed.csv 
 python iam_review.py --realm-file realm/vitaclin-realm-remediated.json --hr hr/hr-feed-remediated.csv --as-of 2026-12-15 --out output/after
 ```
 
-Against a local Keycloak (needs Docker; use your own throwaway lab password):
+Against a local Keycloak (needs Docker; use your own throwaway lab password). `KC_REALM_FILE` picks the realm to import and defaults to the "before" file:
 
 ```powershell
 Copy-Item .env.example .env   # then edit the password
@@ -38,6 +39,7 @@ docker compose up -d
 $env:KC_ADMIN_PASSWORD = "<the password you set in .env>"
 python iam_review.py --url http://127.0.0.1:8080 --realm vitaclin --hr hr/hr-feed.csv
 docker compose down
+# retest: KC_REALM_FILE=vitaclin-realm-remediated.json docker compose up -d, then use --hr hr/hr-feed-remediated.csv
 ```
 
 The script exits with code 1 when a check fails, so it can run in a pipeline. Use `--url` only against a Keycloak you own.
@@ -46,11 +48,10 @@ The script exits with code 1 when a check fails, so it can run in a pipeline. Us
 
 - All data is fictitious and seeded with defects. The lab shows the method. It says nothing about a real company.
 - The "after" state was built by the author to show a retest. Nothing was fixed in a real system.
-- The live mode (`--url`) was written from the Keycloak admin API documentation and its status is stated in the section below.
 - `lastLogin` is a lab attribute. A real review uses login events.
 - A script passes or fails rules. It does not replace an auditor's sampling of approval evidence (see the test plan).
 - Keycloak runs in development mode with an embedded database. Do not use this compose file for anything real.
 
 ## Live run status
 
-Not run yet. Only the offline mode has been executed.
+Run on 2026-12-16 against Keycloak 26.0.7 in Docker on one computer, with a throwaway password that was deleted afterwards. The realm import worked, including the example OTP credentials, and the live results matched the offline results line by line, for both the before and the after realm. This confirms the script reads the API correctly. It does not make the data real: the accounts are still fictitious and the "after" state is still built by the author.
