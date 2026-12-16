@@ -1,12 +1,12 @@
 # IAM and ITGC access review (lab, fictitious data)
 
-Source: live Keycloak http://127.0.0.1:8080. As of 2026-12-15. Realm `vitaclin`: 18 accounts, 16 enabled.
+Source: live Keycloak http://127.0.0.1:8080. As of 2026-12-15. Realm `vitaclin`: 22 accounts, 19 enabled.
 
-**Result: 0 of 8 checks failed, 0 exceptions.**
+**Result: 0 of 9 checks failed, 0 exceptions.**
 
 | Check | Control | Finding | Result | Exceptions |
 |---|---|---|---|---|
-| AC-01 Every account has a named person or a documented owner | 5.16 | F-01 | PASS | 0 |
+| AC-01 Every account has a person or an accountable owner | 5.16 | F-01 | PASS | 0 |
 | AC-02 Leavers are disabled on the exit date | 6.5 | F-02 | PASS | 0 |
 | AC-03 Roles match the person's current department (movers) | 5.18 | F-01 | PASS | 0 |
 | AC-04 No conflicting roles on one account (segregation of duties) | 5.3 | F-01 | PASS | 0 |
@@ -14,6 +14,7 @@ Source: live Keycloak http://127.0.0.1:8080. As of 2026-12-15. Realm `vitaclin`:
 | AC-06 Privileged roles only on separate admin accounts, and few of them | 8.2 | F-01 | PASS | 0 |
 | AC-07 No enabled account is dormant | 5.18 | F-01 | PASS | 0 |
 | AC-08 Realm settings meet the authentication standard | 8.5 | F-03 | PASS | 0 |
+| AC-09 No login after the exit date without an incident record | 8.16 | F-02 | PASS | 0 |
 
 ## Exceptions
 

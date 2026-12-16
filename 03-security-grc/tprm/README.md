@@ -6,6 +6,7 @@ All suppliers and answers are fictitious and generic. They show the method, not 
 |---|---|
 | [`tprm-register.xlsx`](tprm-register.xlsx) | Register of the 11 suppliers that process personal data, with tier, DPA status, region and next review; the weighted score of the video call provider; the method |
 | [`vendor-assessment-video-provider.md`](vendor-assessment-video-provider.md) | Full assessment of the video call provider (Tier 1): questionnaire, evidence, score, gates, risks, decision and conditions |
+| [`case-analytics-saas/`](case-analytics-saas/) | Judgement case: questionnaire and audit report that contradict each other, finding versus risk, four decision options, and a change of scope in the middle of the assessment |
 | [`vendor-assessment-template.md`](vendor-assessment-template.md) | The blank questionnaire |
 
 ## Lifecycle

@@ -1,0 +1,88 @@
+{
+  "control": "Every privileged account has MFA enabled",
+  "data": "fictitious",
+  "weeks": [
+    {
+      "week": "2026-11-16",
+      "exported": 12,
+      "population": 18,
+      "reported_pct": 100.0,
+      "actual_pct": 77.8,
+      "missing_from_export": [
+        "adm-breakglass",
+        "adm-cloud-01",
+        "adm-cloud-02",
+        "adm-cloud-03",
+        "adm-cloud-04",
+        "adm-cloud-05"
+      ],
+      "without_mfa": [
+        "adm-breakglass",
+        "adm-cloud-02",
+        "adm-cloud-03",
+        "adm-cloud-04"
+      ],
+      "result": "NOT CONCLUSIVE"
+    },
+    {
+      "week": "2026-11-23",
+      "exported": 12,
+      "population": 18,
+      "reported_pct": 100.0,
+      "actual_pct": 83.3,
+      "missing_from_export": [
+        "adm-breakglass",
+        "adm-cloud-01",
+        "adm-cloud-02",
+        "adm-cloud-03",
+        "adm-cloud-04",
+        "adm-cloud-05"
+      ],
+      "without_mfa": [
+        "adm-breakglass",
+        "adm-cloud-03",
+        "adm-cloud-04"
+      ],
+      "result": "NOT CONCLUSIVE"
+    },
+    {
+      "week": "2026-11-30",
+      "exported": 12,
+      "population": 18,
+      "reported_pct": 100.0,
+      "actual_pct": 88.9,
+      "missing_from_export": [
+        "adm-breakglass",
+        "adm-cloud-01",
+        "adm-cloud-02",
+        "adm-cloud-03",
+        "adm-cloud-04",
+        "adm-cloud-05"
+      ],
+      "without_mfa": [
+        "adm-breakglass",
+        "adm-cloud-04"
+      ],
+      "result": "NOT CONCLUSIVE"
+    },
+    {
+      "week": "2026-12-07",
+      "exported": 12,
+      "population": 18,
+      "reported_pct": 100.0,
+      "actual_pct": 94.4,
+      "missing_from_export": [
+        "adm-breakglass",
+        "adm-cloud-01",
+        "adm-cloud-02",
+        "adm-cloud-03",
+        "adm-cloud-04",
+        "adm-cloud-05"
+      ],
+      "without_mfa": [
+        "adm-breakglass"
+      ],
+      "result": "NOT CONCLUSIVE"
+    }
+  ]
+}

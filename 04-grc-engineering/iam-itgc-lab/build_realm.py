@@ -33,9 +33,10 @@ OTP = {"type": "otp",
 
 
 def u(name, dept, roles=(), groups=(), mfa=True, last="2026-12-12", kind="personal",
-      owner=None, enabled=True, hr=None):
+      owner=None, enabled=True, hr=None, ends=None, incident=None):
     return dict(username=name, dept=dept, roles=list(roles), groups=list(groups), mfa=mfa,
-                last=last, kind=kind, owner=owner, enabled=enabled, hr=hr)
+                last=last, kind=kind, owner=owner, enabled=enabled, hr=hr, ends=ends,
+                incident=incident)
 
 
 # hr = (status, department, exit_date, role_change_date); None means no HR record
@@ -66,6 +67,14 @@ BEFORE = [
     u("adm-marcos", "Engineering", ["prod-db-admin"], [], kind="admin", owner="marcos.teixeira"),
     u("nina.farias", "Support", [], ["Support"], last="2026-07-01",
       hr=("active", "Support", "", "")),                        # dormant account
+    u("otavio.reis", "Support", [], ["Support"], last="2026-11-14",
+      hr=("terminated", "Support", "2026-11-10", "")),          # logged in after leaving
+    u("svc-backup", "Engineering", [], [], mfa=False, kind="service", owner="marcos.teixeira",
+      last="2026-12-15"),                                       # service account with an owner
+    u("svc-reports", "Support", ["patient-data-export"], [], mfa=False, kind="service",
+      last="2026-12-14"),                                       # service account, no owner
+    u("ext-vitor", "Contractors", ["developer"], [], kind="external", last="2026-12-10"),
+                                                                # consultant outside HR
 ]
 
 
@@ -93,6 +102,12 @@ def remediate(users):
             x["roles"] = []                                     # admin rights move to adm-gabi
         if n == "nina.farias":
             x["enabled"] = False
+        if n == "otavio.reis":
+            x["enabled"] = False; x["incident"] = "INC-2026-004"    # fictitious reference
+        if n == "svc-reports":
+            x["owner"] = "carla.dias"
+        if n == "ext-vitor":
+            x["owner"] = "igor.alves"; x["ends"] = "2027-03-31"
         out.append(x)
     out.append(u("adm-gabi", "Security", ["iam-admin"], kind="admin", owner="gabi.costa"))
     out.append(u("rui.cardoso", "Support", [], ["Support"], hr=("active", "Support", "", "")))
@@ -111,8 +126,9 @@ def realm_json(users, hardened):
     out_users = []
     for x in users:
         attrs = {"department": [x["dept"]], "accountType": [x["kind"]], "lastLogin": [x["last"]]}
-        if x["owner"]:
-            attrs["owner"] = [x["owner"]]
+        for key, attr in (("owner", "owner"), ("ends", "contractEnd"), ("incident", "incidentRef")):
+            if x[key]:
+                attrs[attr] = [x[key]]
         usr = {"username": x["username"], "enabled": x["enabled"], "emailVerified": True,
                "attributes": attrs, "realmRoles": x["roles"],
                "groups": ["/" + g for g in x["groups"]], "requiredActions": []}

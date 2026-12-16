@@ -1,27 +1,31 @@
 # IAM and ITGC access review (lab, fictitious data)
 
-Source: live Keycloak http://127.0.0.1:8080. As of 2026-12-15. Realm `vitaclin`: 16 accounts, 16 enabled.
+Source: live Keycloak http://127.0.0.1:8080. As of 2026-12-15. Realm `vitaclin`: 20 accounts, 20 enabled.
 
-**Result: 8 of 8 checks failed, 20 exceptions.**
+**Result: 9 of 9 checks failed, 24 exceptions.**
 
 | Check | Control | Finding | Result | Exceptions |
 |---|---|---|---|---|
-| AC-01 Every account has a named person or a documented owner | 5.16 | F-01 | FAIL | 1 |
-| AC-02 Leavers are disabled on the exit date | 6.5 | F-02 | FAIL | 1 |
+| AC-01 Every account has a person or an accountable owner | 5.16 | F-01 | FAIL | 3 |
+| AC-02 Leavers are disabled on the exit date | 6.5 | F-02 | FAIL | 2 |
 | AC-03 Roles match the person's current department (movers) | 5.18 | F-01 | FAIL | 2 |
 | AC-04 No conflicting roles on one account (segregation of duties) | 5.3 | F-01 | FAIL | 6 |
 | AC-05 MFA for patient data and privileged access | 8.5 | F-03 | FAIL | 2 |
 | AC-06 Privileged roles only on separate admin accounts, and few of them | 8.2 | F-01 | FAIL | 4 |
 | AC-07 No enabled account is dormant | 5.18 | F-01 | FAIL | 1 |
 | AC-08 Realm settings meet the authentication standard | 8.5 | F-03 | FAIL | 3 |
+| AC-09 No login after the exit date without an incident record | 8.16 | F-02 | FAIL | 1 |
 
 ## Exceptions
 
-**AC-01 Every account has a named person or a documented owner**
+**AC-01 Every account has a person or an accountable owner**
+- ext-vitor: external account without an active owner
 - support-shared: shared account; cannot name who uses it
+- svc-reports: service account without an active owner
 
 **AC-02 Leavers are disabled on the exit date**
 - bruno.lima: left on 2026-10-31, still enabled 45 days later
+- otavio.reis: left on 2026-11-10, still enabled 35 days later
 
 **AC-03 Roles match the person's current department (movers)**
 - ana.souza: HR department Support but holds developer, prod-db-admin
@@ -52,6 +56,9 @@ Source: live Keycloak http://127.0.0.1:8080. As of 2026-12-15. Realm `vitaclin`:
 - password policy 'length(8)': minimum length 8 (need 12)
 - brute force protection is off
 - idle session timeout 7200 s (limit 1800)
+
+**AC-09 No login after the exit date without an incident record**
+- otavio.reis: logged in on 2026-11-14, after leaving on 2026-11-10
 
 ## Limits
 
