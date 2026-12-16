@@ -1,0 +1,86 @@
+{
+  "source": "realm file vitaclin-realm-remediated.json",
+  "as_of": "2026-12-15",
+  "data": "fictitious lab data",
+  "summary": {
+    "accounts": 18,
+    "enabled": 16,
+    "checks_failed": 0,
+    "checks_total": 8,
+    "exceptions": 0
+  },
+  "checks": [
+    {
+      "id": "AC-01",
+      "title": "Every account has a named person or a documented owner",
+      "iso_27002": "5.16",
+      "audit_finding": "F-01",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-02",
+      "title": "Leavers are disabled on the exit date",
+      "iso_27002": "6.5",
+      "audit_finding": "F-02",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-03",
+      "title": "Roles match the person's current department (movers)",
+      "iso_27002": "5.18",
+      "audit_finding": "F-01",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-04",
+      "title": "No conflicting roles on one account (segregation of duties)",
+      "iso_27002": "5.3",
+      "audit_finding": "F-01",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-05",
+      "title": "MFA for patient data and privileged access",
+      "iso_27002": "8.5",
+      "audit_finding": "F-03",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-06",
+      "title": "Privileged roles only on separate admin accounts, and few of them",
+      "iso_27002": "8.2",
+      "audit_finding": "F-01",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-07",
+      "title": "No enabled account is dormant",
+      "iso_27002": "5.18",
+      "audit_finding": "F-01",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    },
+    {
+      "id": "AC-08",
+      "title": "Realm settings meet the authentication standard",
+      "iso_27002": "8.5",
+      "audit_finding": "F-03",
+      "result": "PASS",
+      "count": 0,
+      "details": []
+    }
+  ]
+}

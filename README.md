@@ -12,9 +12,10 @@ All exercises use **VitaClin**, a **fictitious** health-tech company (see [`00-c
 | [`01-privacy/`](01-privacy/) | Record of processing (ROPA), legitimate interest assessment (LIA), DPIA / RIPD, privacy notice, data subject request procedure, data processing agreement, LGPD x GDPR comparison | LGPD, GDPR, ANPD and AEPD guidance |
 | [`02-incident/`](02-incident/) | Incident response plan, ANPD notification template, tabletop exercise | NIST SP 800-61, LGPD art. 48, GDPR arts. 33 and 34 |
 | [`03-security-grc/`](03-security-grc/) | ISO/IEC 27001 gap analysis and Statement of Applicability, risk register, security policies, vendor assessment | ISO/IEC 27001, 27002, 27701, 31000, 27005, NIST CSF 2.0 |
-| [`04-grc-engineering/`](04-grc-engineering/) | Python evidence collector mapping automated checks to ISO/IEC 27002 controls | Compliance as code |
+| [`04-grc-engineering/`](04-grc-engineering/) | Python evidence collector mapping automated checks to ISO/IEC 27002 controls, a KPI and KRI dashboard, and an IAM and ITGC access review lab on Keycloak | Compliance as code |
 | [`05-case-studies/`](05-case-studies/) | Anonymised real engagements | |
 | [`06-devsecops/`](06-devsecops/) | Secure software supply chain lab: secret scanning, SAST, dependency and image scanning, SBOM, keyless image signing, each stage mapped to ISO/IEC 27002 controls | NIST SSDF, ISO/IEC 27002, OWASP |
+| [`07-ai-governance/`](07-ai-governance/) | Risk assessment of a proposed AI feature for telemedicine, with treatments and launch conditions | NIST AI RMF, ISO/IEC 42001 |
 
 ## Related work
 

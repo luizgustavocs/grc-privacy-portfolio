@@ -27,3 +27,4 @@
 2. Expansion to **Spain** (GDPR, international transfers, EU representative).
 3. Large hospital client requires **ISO/IEC 27001 certification** in 12 months (gap analysis, risk register, policies).
 4. Marketing wants to use patient app data for **campaigns** (legitimate interest assessment).
+5. A possible second EU market, **Ireland** (assessment only, no clients; see legal note 04).

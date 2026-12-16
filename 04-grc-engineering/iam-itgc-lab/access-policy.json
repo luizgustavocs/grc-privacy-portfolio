@@ -1,0 +1,35 @@
+{
+  "_note": "Rules for the lab, taken from policies/access-control-policy.md. Edit here to change what the checks enforce.",
+  "role_departments": {
+    "developer": ["Engineering", "Contractors"],
+    "release-approver": ["Engineering"],
+    "prod-db-admin": ["Engineering"],
+    "support-agent": ["Support"],
+    "support-lead": ["Support"],
+    "patient-data-reader": ["Support"],
+    "patient-data-export": ["Support"],
+    "finance-requester": ["Finance"],
+    "finance-approver": ["Finance"],
+    "iam-admin": ["Security"],
+    "access-reviewer": ["Security"],
+    "internal-auditor": ["Audit"]
+  },
+  "sod_conflicts": [
+    ["developer", "release-approver", "Nobody approves a release they built"],
+    ["developer", "prod-db-admin", "No standing developer write access to production (policy 4.4.3)"],
+    ["finance-requester", "finance-approver", "Nobody approves a payment they requested"],
+    ["iam-admin", "access-reviewer", "Nobody reviews the access they granted"],
+    ["support-agent", "patient-data-export", "Support reads records but does not export them"],
+    ["internal-auditor", "iam-admin", "Auditors do not hold admin rights"],
+    ["internal-auditor", "prod-db-admin", "Auditors do not hold admin rights"],
+    ["internal-auditor", "developer", "Auditors do not build the systems they audit"]
+  ],
+  "patient_data_roles": ["patient-data-reader", "patient-data-export"],
+  "privileged_roles": ["prod-db-admin", "iam-admin"],
+  "mfa_required_for": "patient data roles and privileged roles",
+  "dormant_days": 90,
+  "leaver_max_days_enabled": 0,
+  "max_privileged_accounts": 3,
+  "min_password_length": 12,
+  "max_idle_session_seconds": 1800
+}

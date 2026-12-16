@@ -1,0 +1,556 @@
+{
+  "realm": "vitaclin",
+  "enabled": true,
+  "displayName": "VitaClin (lab, fictitious)",
+  "sslRequired": "external",
+  "passwordPolicy": "length(8)",
+  "bruteForceProtected": false,
+  "ssoSessionIdleTimeout": 7200,
+  "roles": {
+    "realm": [
+      {
+        "name": "developer",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "release-approver",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "prod-db-admin",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "patient-data-reader",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "patient-data-export",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "support-agent",
+        "composite": true,
+        "clientRole": false,
+        "composites": {
+          "realm": [
+            "patient-data-reader"
+          ]
+        }
+      },
+      {
+        "name": "support-lead",
+        "composite": true,
+        "clientRole": false,
+        "composites": {
+          "realm": [
+            "support-agent"
+          ]
+        }
+      },
+      {
+        "name": "finance-requester",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "finance-approver",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "iam-admin",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "access-reviewer",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "internal-auditor",
+        "composite": false,
+        "clientRole": false
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Engineering",
+      "path": "/Engineering",
+      "realmRoles": [
+        "developer"
+      ]
+    },
+    {
+      "name": "Support",
+      "path": "/Support",
+      "realmRoles": [
+        "support-agent"
+      ]
+    },
+    {
+      "name": "Finance",
+      "path": "/Finance",
+      "realmRoles": []
+    },
+    {
+      "name": "Security",
+      "path": "/Security",
+      "realmRoles": []
+    }
+  ],
+  "users": [
+    {
+      "username": "ana.souza",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "developer",
+        "prod-db-admin"
+      ],
+      "groups": [
+        "/Support"
+      ],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "support-shared",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Support"
+        ],
+        "accountType": [
+          "shared"
+        ],
+        "lastLogin": [
+          "2026-12-14"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [
+        "/Support"
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "bruno.lima",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-10-30"
+        ]
+      },
+      "realmRoles": [
+        "developer"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "carla.dias",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Support"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-11"
+        ]
+      },
+      "realmRoles": [
+        "support-lead",
+        "patient-data-export"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "diego.ramos",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Contractors"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "developer",
+        "prod-db-admin"
+      ],
+      "groups": [],
+      "requiredActions": []
+    },
+    {
+      "username": "eva.martins",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "developer",
+        "release-approver"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "felipe.nunes",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Finance"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "finance-requester",
+        "finance-approver"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "gabi.costa",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Security"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "iam-admin",
+        "access-reviewer"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "helena.prado",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Security"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "access-reviewer"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "igor.alves",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [
+        "/Engineering"
+      ],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "julia.melo",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Support"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [
+        "/Support"
+      ],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "karen.rocha",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Finance"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "finance-approver"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "leo.pinto",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Audit"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [
+        "internal-auditor"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "marcos.teixeira",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [
+        "/Engineering"
+      ],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "adm-marcos",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Engineering"
+        ],
+        "accountType": [
+          "admin"
+        ],
+        "lastLogin": [
+          "2026-12-12"
+        ],
+        "owner": [
+          "marcos.teixeira"
+        ]
+      },
+      "realmRoles": [
+        "prod-db-admin"
+      ],
+      "groups": [],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "nina.farias",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "department": [
+          "Support"
+        ],
+        "accountType": [
+          "personal"
+        ],
+        "lastLogin": [
+          "2026-07-01"
+        ]
+      },
+      "realmRoles": [],
+      "groups": [
+        "/Support"
+      ],
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "secretData": "{\"value\": \"JBSWY3DPEHPK3PXP\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+        }
+      ]
+    }
+  ]
+}
