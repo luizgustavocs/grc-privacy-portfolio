@@ -8,7 +8,7 @@ Writes a Markdown report with the result, the evidence and the mapped control.
 Standard library only (no dependencies).
 
 Usage:
-  python collector.py --url https://example.com
+  python collector.py --url https://example.com --json evidence.json
   python collector.py --url https://example.com --repo owner/name --branch main
   (GitHub checks need a token with admin read access in the GITHUB_TOKEN environment variable)
 """
@@ -130,12 +130,27 @@ def to_markdown(target, results):
     return "\n".join(lines)
 
 
+def write_json(path, target, results):
+    """Write the results with a small summary, a timestamp and a source marker.
+
+    "source": "live" means the checks really ran. The dashboard reads this file
+    and shows the source, so a sample file can never pass as a real run.
+    """
+    counts = {s: sum(r["status"] == s for r in results) for s in ("PASS", "WARN", "FAIL")}
+    doc = {"target": target, "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "source": "live", "summary": counts, "results": results}
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--url", help="HTTPS URL of a site you own or are authorised to assess")
     parser.add_argument("--repo", help="GitHub repository owner/name you administer")
     parser.add_argument("--branch", default="main")
     parser.add_argument("--out", default="evidence-report.md")
+    parser.add_argument("--json", metavar="PATH", help="also write the results as JSON (input for the GRC dashboard)")
     args = parser.parse_args()
     if not args.url and not args.repo:
         parser.error("use --url and/or --repo")
@@ -148,6 +163,9 @@ def main():
         if not token:
             sys.exit("GITHUB_TOKEN is not set (needed for GitHub checks)")
         results += check_github(args.repo, args.branch, token)
+
+    if args.json:
+        write_json(args.json, args.url or args.repo, results)
 
     report = to_markdown(args.url or args.repo, results)
     with open(args.out, "w", encoding="utf-8") as fh:

@@ -29,6 +29,8 @@ GITHUB_TOKEN=<token> python collector.py --url https://your-site.example --repo 
 
 The report is printed and saved to `evidence-report.md`.
 
+Add `--json evidence.json` to also write the results as JSON (target, timestamp, summary and every check, with `"source": "live"`). The [GRC dashboard](../dashboard/) reads this file.
+
 **Only run it against sites and repositories you own or are authorised to assess.**
 
 ## Example output
@@ -42,5 +44,5 @@ The report is printed and saved to `evidence-report.md`.
 ## Roadmap
 
 - [ ] Cloud checks (storage buckets not public, MFA on root account, logging enabled)
-- [ ] JSON output for import into CISO Assistant
+- [x] JSON output (`--json`), used by the dashboard. Import into CISO Assistant is not done.
 - [ ] Scheduled run in GitHub Actions with the report stored as an artifact (continuous evidence)
