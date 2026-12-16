@@ -100,7 +100,7 @@ def load(evidence_path, as_of):
     d["dpia_required"] = sum(1 for r in ropa if r[17] == "Yes")
     d["dpia_done"] = len([p for p in glob.glob(str(ROOT / "01-privacy/ripd-dpia-*.md"))])
     policies = [p for p in glob.glob(str(ROOT / "03-security-grc/policies/*.md")) if not p.endswith("README.md")]
-    d["policies_planned"] = 6
+    d["policies_planned"] = 9
     d["policies_drafted"] = len(policies)
     # A policy counts as approved only if its status line says so.
     d["policies_done"] = sum(1 for p in policies

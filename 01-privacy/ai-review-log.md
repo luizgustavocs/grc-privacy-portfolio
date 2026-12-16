@@ -46,6 +46,7 @@ This file records how AI was used to draft privacy documents in this repository 
 | 24 | NIS2 health sector list, medium size threshold (50 employees or 10 million euros) | same | Added 2026-12-16 | Checked (secondary) | Confirmed by commentary. Not read in the directive |
 | 25 | Whether a health SaaS is a cloud computing service under NIS2, and the EU representative rule (art. 26); NIS2 reporting clock 24 h, 72 h, one month (art. 23) | same | Written from memory, not found in the sources | Open | Left as a question for counsel; check articles 6, 23 and 26 |
 | 26 | Status of NIS2 laws in Spain (draft law, January 2025) and Ireland (National Cyber Security Bill 2026) | same | Added 2026-12-16 | Checked (secondary) | Spain not enacted in the latest sources; Ireland bill published and Commission referral in July 2026. One source dated the Irish bill 11 December 2026 and a second was not found: check |
+| 27 | Framework crosswalk: NIST CSF 2.0, ISO/IEC 27001 and 27002, LGPD articles, PCI DSS 4.0 requirement numbers; NIST SP 800-63B direction cited in the password policy | `03-security-grc/framework-crosswalk.md`, password policy | Written from memory | Open | Treat as indicative until checked against the official texts |
 
 ## How this check was done (2026-12-16)
 
