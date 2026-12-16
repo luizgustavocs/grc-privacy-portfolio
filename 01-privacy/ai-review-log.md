@@ -42,6 +42,10 @@ This file records how AI was used to draft privacy documents in this repository 
 | 20 | Irish medical record retention | note 04 | Added 2026-12-16 | Open | HSE policy (effective 1 December 2025) exists and children's records run to the 25th birthday per secondary sources. Adult period not found. Written to say no general statutory period was found: verify |
 | 21 | LOPDGDD art. 34, DPO duty for health centres | note 04 | Added 2026-12-16 | Checked (secondary) | Consultancy sources agree on health centres that must keep patient records. Not read in the BOE |
 | 22 | Same adequacy decision applies to Ireland | note 04 | Inferred: adequacy is an EU-wide decision | Checked | Follows from item 5; confirm scope in the Official Journal |
+| 23 | ENS (Real Decreto 311/2022) scope, including private suppliers to public bodies | `03-security-grc/ens-nis2-applicability.md` | Added 2026-12-16 | Checked, open | Public sector scope and the supplier duty confirmed only in outline. Exact article for private suppliers not read in the BOE |
+| 24 | NIS2 health sector list, medium size threshold (50 employees or 10 million euros) | same | Added 2026-12-16 | Checked (secondary) | Confirmed by commentary. Not read in the directive |
+| 25 | Whether a health SaaS is a cloud computing service under NIS2, and the EU representative rule (art. 26); NIS2 reporting clock 24 h, 72 h, one month (art. 23) | same | Written from memory, not found in the sources | Open | Left as a question for counsel; check articles 6, 23 and 26 |
+| 26 | Status of NIS2 laws in Spain (draft law, January 2025) and Ireland (National Cyber Security Bill 2026) | same | Added 2026-12-16 | Checked (secondary) | Spain not enacted in the latest sources; Ireland bill published and Commission referral in July 2026. One source dated the Irish bill 11 December 2026 and a second was not found: check |
 
 ## How this check was done (2026-12-16)
 
