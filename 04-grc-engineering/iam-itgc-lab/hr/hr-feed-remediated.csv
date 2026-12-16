@@ -1,0 +1,17 @@
+person,status,department,exit_date,role_change_date
+ana.souza,active,Support,,2026-09-01
+bruno.lima,terminated,Engineering,2026-10-31,
+carla.dias,active,Support,,
+diego.ramos,active,Contractors,,
+eva.martins,active,Engineering,,
+felipe.nunes,active,Finance,,
+gabi.costa,active,Security,,
+helena.prado,active,Security,,
+igor.alves,active,Engineering,,
+julia.melo,active,Support,,
+karen.rocha,active,Finance,,
+leo.pinto,active,Audit,,
+marcos.teixeira,active,Engineering,,
+nina.farias,active,Support,,
+rui.cardoso,active,Support,,
+sofia.lopes,active,Support,,
